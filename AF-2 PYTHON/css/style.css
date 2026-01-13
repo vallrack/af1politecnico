@@ -1,0 +1,244 @@
+/* Fondo con temática de videojuego */
+body {
+    background: linear-gradient(135deg, #283048, #859398);
+    font-family: 'Press Start 2P', cursive; /* Fuente pixelada, ideal para temática retro */
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+
+/* Modales con estilo futurista */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    z-index: 1000;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+    background-color: #222;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 80%;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+    transform: scale(0.95);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    border: 3px solid #00ff99;
+    font-size: 1.2rem;
+}
+
+/* Botones con estilo de videojuego */
+button {
+    background-color: #ff0066;
+    color: #fff;
+    padding: 15px 35px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 15px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    font-family: 'Press Start 2P', cursive;
+}
+
+button:hover {
+    background-color: #d4004f;
+    transform: scale(1.1); /* Efecto de aumento al pasar el ratón */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+    background-color: #b30043;
+    transform: scale(1);
+}
+
+/* Tablero con estilo de píxeles */
+.board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin-top: 40px;
+    transition: all 0.3s ease;
+}
+
+.board div {
+    background-color: #444;
+    height: 120px;
+    text-align: center;
+    line-height: 120px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.board div:hover {
+    background-color: #00ff99;
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.board div:active {
+    background-color: #00cc7a;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Animación para el tablero */
+.board div:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background-color: #ff0066;
+    border-radius: 50%;
+    animation: pulse 1s infinite ease-in-out;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+    0% {
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+    }
+    50% {
+        width: 15px;
+        height: 15px;
+        opacity: 0.6;
+    }
+    100% {
+        width: 10px;
+        height: 10px;
+        opacity: 1;
+    }
+}
+
+/* Controles con botones pixelados */
+.controls {
+    text-align: center;
+    margin-top: 30px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 18px;
+}
+
+/* Pie de página con estilo retro */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 16px;
+    color: #bbb;
+    font-weight: 400;
+    letter-spacing: 1px;
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Estilos para la casilla que se resalta */
+.tile.highlight {
+    background-color: #ffeb3b; /* Color de fondo amarillo para resaltar */
+    font-weight: bold;
+    border: 3px solid #ff0066;
+    box-shadow: 0 0 15px rgba(255, 0, 102, 0.8);
+    transform: scale(1.05);
+}
+
+/* Transiciones para el ajuste de las casillas */
+.tile {
+    transition: transform 0.5s ease; /* Transición para el efecto de ajuste */
+}
+
+/* Mensaje final */
+#finalMessage {
+    text-align: center;
+    font-size: 2em;
+    color: #00ff99;
+    visibility: hidden;
+    margin-top: 30px;
+    font-weight: bold;
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+    /* Tablero */
+    .board {
+        grid-template-columns: repeat(3, 1fr); /* Reduce el número de columnas */
+        gap: 5px;
+    }
+
+    .board div {
+        height: 100px;
+        font-size: 18px;
+    }
+
+    /* Botones */
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    /* Modales */
+    .modal-content {
+        max-width: 90%;
+    }
+
+    /* Controles */
+    .controls {
+        margin-top: 20px;
+    }
+
+    footer {
+        font-size: 14px;
+        margin-top: 20px;
+    }
+
+    /* Ajuste de mensaje final */
+    #finalMessage {
+        font-size: 1.5em;
+    }
+}
+
+/* Responsividad para pantallas más pequeñas (móviles) */
+@media (max-width: 480px) {
+    /* Tablero */
+    .board {
+        grid-template-columns: repeat(2, 1fr); /* Reduce más aún las columnas */
+    }
+
+    .board div {
+        height: 80px;
+        font-size: 16px;
+    }
+
+    /* Botones */
+    button {
+        padding: 8px 18px;
+        font-size: 14px;
+    }
+
+    /* Modales */
+    .modal-content {
+        padding: 20px;
+    }
+
+    /* Ajuste de mensaje final */
+    #finalMessage {
+        font-size: 1.2em;
+    }
+}

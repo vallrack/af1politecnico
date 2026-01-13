@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de la Oca: IDEs y Visual Studio Code</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Modal de introducción -->
+        <div id="introModal" class="modal">
+            <div class="modal-content">
+                <h2>Introducción a los IDEs</h2>
+                <p>Un IDE (Entorno de Desarrollo Integrado) es una herramienta que facilita el desarrollo de software. Los IDEs incluyen herramientas como editores de código, depuradores, y compiladores. Visual Studio Code es un IDE popular que es ligero y extensible.</p>
+                <button id="startGame" class="controls">Empezar el Juego</button>
+            </div>
+        </div>
+
+        <header>
+            <h1>Juego de la Oca: IDEs y Visual Studio Code</h1>
+            <p>Responde correctamente para avanzar y aprende sobre IDEs mientras juegas.</p>
+        </header>
+
+        <div class="controls">
+            <button id="rollDice" disabled>Lanzar Dado</button>
+            <p id="diceResult">Resultado del dado: -</p>
+            <p id="currentPosition">Posición actual: Inicio</p>
+        </div>
+
+        <div class="board">
+            <!-- Las casillas se agregarán dinámicamente con JS -->
+        </div>
+
+        <!-- Modal de pregunta -->
+        <div id="questionModal" class="modal">
+            <div class="modal-content">
+                <h2>Pregunta</h2>
+                <p id="questionText"></p>
+                <div class="answers">
+                    <!-- Botones de respuestas se agregarán dinámicamente -->
+                </div>
+                <button id="nextQuestion" class="controls" onclick="closeQuestionModal()">Siguiente</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Desarrollado por Daniel Morales | Aprende y juega © 2024</p>
+        </footer>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

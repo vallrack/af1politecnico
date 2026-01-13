@@ -1,0 +1,16 @@
+Mira la estructura básica y luego créala en el ejercicio práctico.
+
+<script>
+
+let variable 1, variable 2;
+
+alert("Hola mundo");
+
+prompt("Ingrese un valor");
+
+document.writeln("Este es el mensaje o valor que ingresaste en el prompt");
+
+alert("También se puede mandar por alert");
+
+
+</script>

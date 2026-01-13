@@ -1,0 +1,132 @@
+body {
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor Principal */
+.centerflipcards {
+    display: block;
+    width: 100%;
+    max-width: 1330px;
+    text-align: center;
+    margin: 40px auto;
+}
+
+.centerflipcards h1 {
+    font-family: "Open Sans";
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.square-flip {
+    -webkit-perspective: 1000;
+    perspective: 1000;
+    position: relative;
+    float: left;
+    margin: 20px;
+    width: 400px;
+    height: 400px;
+}
+
+.square, .square2 {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    position: absolute;
+    top: 0;
+    transition: transform 0.60s cubic-bezier(.5,.3,.3,1);
+    backface-visibility: hidden;
+    overflow: hidden;
+}
+
+/* Lógica de Rotación */
+.square {
+    transform: rotateY(0deg);
+    z-index: 1;
+}
+
+.square-flip:hover .square {
+    transform: rotateY(-180deg);
+}
+
+.square2 {
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+.square-flip:hover .square2 {
+    transform: rotateY(0deg);
+}
+
+/* Contenedores de Texto */
+.square-container, .square-container2 {
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    top: 50%;
+    transition: transform 0.60s cubic-bezier(.5,.3,.3,1);
+    z-index: 2;
+    transform-style: preserve-3d;
+}
+
+.square-container {
+    transform: translateY(-50%) scale(1);
+}
+
+.square-flip:hover .square-container {
+    transform: translateY(-50%) translateX(-650px) scale(.88);
+}
+
+.square-container2 {
+    transform: translateY(-50%) translateX(650px) scale(.88);
+}
+
+.square-flip:hover .square-container2 {
+    transform: translateY(-50%) translateX(0px) scale(1);
+}
+
+/* Estilos de Texto y Botón */
+.square-flip h2 {
+    color: white;
+    font-family: "Open Sans";
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.square-flip h3 {
+    color: white;
+    font-family: "Open Sans";
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.flip-overlay {
+    display: block;
+    background: rgba(0,0,0,0.4);
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+}
+
+.kallyas-button {
+    display: block;
+    width: 160px;
+    padding: 15px 20px;
+    font-family: "Open Sans";
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ffa067 0%, #ff2959 49%, #ff2024 100%);
+    margin: 20px auto;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.kallyas-button:hover {
+    filter: brightness(1.2);
+}
+
+.clearfix { clear: both; }

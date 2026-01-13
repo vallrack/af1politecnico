@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duck Hunt: Aprende Python</title>
+    <style>
+        /* Estilos generales */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #87CEEB;
+            overflow: hidden;
+            background-image: url('https://static.platzi.com/media/user_upload/Screenshot%202022-07-07%20at%2010-55-09%20Duck%20hunter-92d58aa5-8b61-4c3e-93ea-0ebafc0809e1.jpg');
+            background-size: cover;
+            background-position: center center;
+            height: 100vh;
+        }
+
+        /* Pantalla de presentación */
+        #presentation-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        #presentation-screen h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        #presentation-screen p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            max-width: 80%;
+            line-height: 1.6;
+        }
+
+        #start-button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #start-button:hover {
+            background-color: #218838;
+        }
+
+        /* Estilo del contenedor principal del juego */
+        #game-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Estilo del pato */
+        .duck {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: url('./img/pato1.gif') no-repeat center;
+            background-size: cover;
+            cursor: crosshair;
+            animation: fly 8s linear infinite;
+        }
+
+        /* Animación del vuelo del pato desde izquierda a derecha */
+        @keyframes fly {
+            from {
+                transform: translateX(-100px) translateY(0);
+            }
+            to {
+                transform: translateX(100vw) translateY(50vh); /* Hasta el borde derecho y a la mitad vertical */
+            }
+        }
+
+        /* Modal de preguntas */
+        #modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            display: none;
+            z-index: 1000;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        #modal h2 {
+            margin: 0 0 10px;
+        }
+
+        /* Estilo del contenedor de las opciones de respuesta */
+        #answers-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo de las opciones de respuesta */
+        .answer {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .answer:hover {
+            background-color: #0056b3;
+        }
+
+        #next {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        #next:hover {
+            background-color: #218838;
+        }
+
+        /* Instrucciones */
+        #instructions {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 10px 20px;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 18px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de presentación -->
+    <div id="presentation-screen">
+        <h1>¡Bienvenido a Duck Hunt!</h1>
+        <p>En este juego aprenderás sobre Python mientras disparas a los patos que vuelan. Cada vez que aciertes a un pato, responderás una pregunta relacionada con Python.</p>
+        <button id="start-button">Empezar</button>
+    </div>
+
+    <!-- Contenedor del juego -->
+    <div id="game-container">
+        <!-- Instrucciones -->
+        <div id="instructions">
+            ¡Lleva el cursor del Mouse sobre cada pato <br>Haz doble clic en los patos para disparar y responder <br>preguntas sobre Python!
+        </div>
+    </div>
+
+    <!-- Modal para preguntas -->
+    <div id="modal">
+        <h2 id="question">¿Pregunta o concepto aquí?</h2>
+        <div id="answers-container"></div>
+        <button id="next" style="display: none;">Continuar</button>
+    </div>
+
+    <!-- Script de JavaScript -->
+    <script>
+        const gameContainer = document.getElementById('game-container');
+        const modal = document.getElementById('modal');
+        const questionEl = document.getElementById('question');
+        const nextButton = document.getElementById('next');
+        const instructions = document.getElementById('instructions');
+        const presentationScreen = document.getElementById('presentation-screen');
+        const startButton = document.getElementById('start-button');
+
+        const questions = [
+            "¿Qué es una variable en Python?",
+            "Explica qué es un bucle 'for' en Python.",
+            "¿Qué es un diccionario en Python?",
+            "Menciona un ejemplo de una lista en Python.",
+            "¿Qué es un condicional 'if' en Python?",
+        ];
+
+        const answers = [
+            ["Una variable es un espacio de memoria", "Un tipo de dato en Python", "Una función en Python", "Una clase en Python"],
+            ["Es una estructura de control que permite repetir un bloque de código", "Es una función en Python", "Es un tipo de dato", "Es un condicional"],
+            ["Es una estructura de datos que almacena pares clave-valor", "Es una lista ordenada", "Es un tipo de dato", "Es un ciclo"],
+            ["[1, 2, 3]", "{'nombre': 'Juan', 'edad': 30}", "(1, 2, 3)", "Python"],
+            ["Es una estructura de control condicional", "Es una función en Python", "Es una lista", "Es un ciclo"],
+        ];
+
+        const correctAnswers = [0, 0, 0, 0, 0];  // Índices de las respuestas correctas
+
+        let currentQuestionIndex = 0;
+
+        // Ocultar instrucciones después de unos segundos
+        setTimeout(() => {
+            instructions.style.display = 'none';
+        }, 5000);
+
+        // Función para crear un pato
+        function spawnDuck() {
+            const duck = document.createElement('div');
+            duck.classList.add('duck');
+
+            // Generar una posición aleatoria de aparición para el pato
+            const startX = -80; // Comienza fuera de la pantalla por la izquierda
+            const startY = Math.random() * (window.innerHeight / 2); // Coloca el pato en la mitad superior de la pantalla
+
+            duck.style.left = `${startX}px`;
+            duck.style.top = `${startY}px`;
+
+            // Añadir pato al contenedor de juego
+            gameContainer.appendChild(duck);
+
+            // Lógica para disparar y mostrar preguntas al hacer clic en el pato
+            duck.addEventListener('click', () => {
+                showQuestion();
+            });
+        }
+
+        // Llamar a la función para crear patos cada 3 segundos
+        setInterval(spawnDuck, 3000);
+
+        // Iniciar juego al hacer clic en el botón de inicio
+        startButton.addEventListener('click', () => {
+            presentationScreen.style.opacity = '0';
+            setTimeout(() => {
+                presentationScreen.style.display = 'none';
+            }, 1000);
+        });
+
+        // Mostrar una pregunta en el modal
+        function showQuestion() {
+            const question = questions[currentQuestionIndex];
+            const options = answers[currentQuestionIndex];
+            questionEl.textContent = question;
+            nextButton.style.display = 'none';
+
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+            options.forEach((answer, index) => {
+                const answerButton = document.createElement('button');
+                answerButton.textContent = answer;
+                answerButton.classList.add('answer');
+                answerButton.addEventListener('click', () => {
+                    checkAnswer(index);
+                });
+                answersContainer.appendChild(answerButton);
+            });
+
+            modal.style.display = 'block';
+        }
+
+        // Comprobar si la respuesta seleccionada es correcta
+        function checkAnswer(selectedIndex) {
+            const correctIndex = correctAnswers[currentQuestionIndex];
+            if (selectedIndex === correctIndex) {
+                alert('¡Respuesta correcta!');
+            } else {
+                alert('Respuesta incorrecta. ¡Inténtalo de nuevo!');
+            }
+            currentQuestionIndex++;
+
+            // Ocultar modal y mostrar el siguiente pato
+            modal.style.display = 'none';
+            if (currentQuestionIndex >= questions.length) {
+                currentQuestionIndex = 0;  // Reiniciar las preguntas
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Emparejar Preguntas y Respuestas</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Juego de Emparejar Preguntas y Respuestas</h1>
+        
+        <div class="questions-container">
+            <!-- Preguntas (se generarán aleatoriamente) -->
+            <div class="question" id="q1" draggable="true" ondragstart="drag(event)">¿Qué es una variable?</div>
+            <div class="question" id="q2" draggable="true" ondragstart="drag(event)">¿Qué hace el operador +?</div>
+            <div class="question" id="q3" draggable="true" ondragstart="drag(event)">¿Qué es un número entero?</div>
+            <div class="question" id="q4" draggable="true" ondragstart="drag(event)">¿Qué es una cadena de texto?</div>
+            <div class="question" id="q5" draggable="true" ondragstart="drag(event)">¿Qué es una lista?</div>
+            <div class="question" id="q6" draggable="true" ondragstart="drag(event)">¿Qué es un diccionario?</div>
+            <div class="question" id="q7" draggable="true" ondragstart="drag(event)">¿Qué son las estructuras secuenciales?</div>
+            <div class="question" id="q8" draggable="true" ondragstart="drag(event)">¿Qué son los condicionales?</div>
+        </div>
+
+        <div class="answers-container">
+            <!-- Respuestas (se generarán aleatoriamente) -->
+            <div class="answer" id="a1" ondrop="drop(event)" ondragover="allowDrop(event)">La variable corresponde a almacenar información</div>
+            <div class="answer" id="a2" ondrop="drop(event)" ondragover="allowDrop(event)">El operador + suma números</div>
+            <div class="answer" id="a3" ondrop="drop(event)" ondragover="allowDrop(event)">Un número entero no tiene decimales</div>
+            <div class="answer" id="a4" ondrop="drop(event)" ondragover="allowDrop(event)">Una cadena de texto es una secuencia de caracteres</div>
+            <div class="answer" id="a5" ondrop="drop(event)" ondragover="allowDrop(event)">Lista: colección de valores ordenados y mutables</div>
+            <div class="answer" id="a6" ondrop="drop(event)" ondragover="allowDrop(event)">Diccionario: colección de pares clave-valor</div>
+            <div class="answer" id="a7" ondrop="drop(event)" ondragover="allowDrop(event)">Estructuras secuenciales: ejecución de código en orden</div>
+            <div class="answer" id="a8" ondrop="drop(event)" ondragover="allowDrop(event)">Condicionales: ejecución de código dependiendo de una condición</div>
+        </div>
+
+        <button onclick="checkAnswers()">Verificar Todo</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
