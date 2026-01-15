@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Objetivos - Arrastra y Suelta</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Definición y Creación de Objetivos Generales y Específicos</h1>
+        <p>Introducción breve sobre la importancia de definir objetivos en proyectos y planes.</p>
+
+        <div class="section">
+            <h2>¿Qué son los Objetivos Generales?</h2>
+            <p>Los objetivos generales son declaraciones amplias que describen el propósito y la dirección principal de un proyecto o plan. Ejemplo: "Mejorar la calidad educativa en la escuela."</p>
+            <h3>Características de los Objetivos Generales</h3>
+            <ul>
+                <li>Deben ser amplios y generales.</li>
+                <li>Orientan el proyecto o plan.</li>
+                <li>Deben ser medibles y alcanzables.</li>
+                <li>Ejemplo ilustrativo.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>¿Qué son los Objetivos Específicos?</h2>
+            <p>Los objetivos específicos son declaraciones detalladas que describen acciones concretas para alcanzar los objetivos generales. Ejemplo: "Implementar un programa de formación docente."</p>
+            <h3>Características de los Objetivos Específicos</h3>
+            <ul>
+                <li>Deben ser claros y detallados.</li>
+                <li>Deben ser medibles y alcanzables.</li>
+                <li>Deben estar alineados con los objetivos generales.</li>
+                <li>Ejemplo ilustrativo.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Ejemplo Práctico</h2>
+            <p><strong>Proyecto:</strong> "Mejorar la salud comunitaria"</p>
+            <p><strong>Objetivo General:</strong> "Mejorar la salud y el bienestar de la comunidad."</p>
+            <p><strong>Objetivos Específicos:</strong> "Implementar un programa de nutrición," "Promover actividades físicas en la comunidad," "Ofrecer talleres de salud mental."</p>
+        </div>
+
+        <div class="section">
+            <h2>Juego Interactivo: Arrastra y Suelta</h2>
+            <p>Arrastra los elementos a la categoría correcta.</p>
+            <div class="drag-container">
+                <div class="drag-item" draggable="true" id="item1">Mejorar la calidad educativa en la escuela</div>
+                <div class="drag-item" draggable="true" id="item2">Implementar un programa de formación docente</div>
+                <div class="drag-item" draggable="true" id="item3">Mejorar la salud comunitaria</div>
+                <div class="drag-item" draggable="true" id="item4">Promover actividades físicas en la comunidad</div>
+            </div>
+            <div class="drop-container">
+                <div class="drop-zone" id="generales">
+                    <h3>Objetivos Generales</h3>
+                </div>
+                <div class="drop-zone" id="especificos">
+                    <h3>Objetivos Específicos</h3>
+                </div>
+            </div>
+            <button onclick="checkAnswers()">Verificar Respuestas</button>
+            <div id="result"></div>
+        </div>
+
+        <div class="section">
+            <h2>Conclusión</h2>
+            <p>Resumen de los puntos clave y una reflexión final sobre la importancia de definir objetivos claros y específicos.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
