@@ -1,0 +1,107 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #f0f0f0, #e0e0e0);
+    color: #333;
+}
+
+header {
+    background: linear-gradient(to right, #c59841, #dabd76);
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+header h1 i {
+    margin-right: 10px;
+}
+
+#timeline {
+    width: 80%;
+    margin: 20px auto;
+    position: relative;
+    padding-bottom: 80px;
+}
+
+.timeline-item {
+    display: none;
+    background: #fff;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.timeline-item.active {
+    display: block;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content i {
+    font-size: 2rem;
+    color: #c59841;
+}
+
+button.next-btn, button.prev-btn {
+    background-color: #c59841;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button.next-btn:hover, button.prev-btn:hover {
+    background-color: #c59841;
+    transform: scale(1.05);
+}
+
+.accordion h3 {
+    background-color: #c59841;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;
+    text-align: left;
+    border: none;
+    outline: none;
+    transition: 0.4s;
+    margin: 0;
+    border-radius: 5px 5px 0 0;
+}
+
+.accordion .panel {
+    padding: 0 18px;
+    background-color: white;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    border-radius: 0 0 5px 5px;
+}
+
+footer {
+    text-align: center;
+    background: #333;
+    color: #fff;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+footer a {
+    color: #c59841;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
